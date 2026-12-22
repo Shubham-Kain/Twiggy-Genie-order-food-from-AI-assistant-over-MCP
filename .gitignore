@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+myenv/
+.venv/
+venv/
+.pytest_cache/
+
+# Env & Secrets
+.env
+.env.local
+.env.*.local
+
+# Node / Next.js
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+
+# Database & Reports
+*.db
+*.sqlite3
+eval_reports/
