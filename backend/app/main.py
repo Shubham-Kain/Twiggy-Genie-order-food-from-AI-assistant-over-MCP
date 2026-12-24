@@ -27,7 +27,7 @@ def create_app(init_db: bool = True) -> FastAPI:
         lifespan=lifespan,
     )
 
-    allowed_origins = [settings.FRONTEND_URL]
+    allowed_origins = [settings.FRONTEND_URL.rstrip("/")]
     if settings.APP_ENV == "development":
         allowed_origins.extend(
             [
@@ -43,6 +43,7 @@ def create_app(init_db: bool = True) -> FastAPI:
     app.add_middleware(
         CORSMiddleware,
         allow_origins=list(dict.fromkeys(allowed_origins)),
+        allow_origin_regex=r"https://.*\.vercel\.app",
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],
